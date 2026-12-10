@@ -129,13 +129,14 @@ section > .wrap > p.lede, section p.lede { font-size: 1.18rem; color: var(--mute
 .hero img.logo { width: 100%; max-width: 360px; height: auto; }
 
 /* ---- Donate box in the hero (v5, styled after a classic donation banner) ---- */
+.hero-band .wrap { padding-bottom: 110px; }
 .donate-box {
   background: #fff;
   color: var(--ink);
   border-radius: var(--radius);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
   max-width: 780px;
-  margin: -16px auto 84px;
+  margin: -64px auto 0;
   padding: 30px 34px 24px;
   animation: fadeUp 0.8s ease 0.55s both;
 }
@@ -342,7 +343,7 @@ footer.site .foot-bottom {
   .nav nav a { font-size: 0.85rem; }
   section { padding: 44px 0; }
   .founder-card { flex-direction: column; }
-  .donate-box { padding: 22px 20px 18px; margin-bottom: 52px; }
+  .donate-box { padding: 22px 20px 18px; margin-top: -40px; }
   .donate-box h2 { font-size: 1.35rem; }
 }
 

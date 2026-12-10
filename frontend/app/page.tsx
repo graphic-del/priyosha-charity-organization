@@ -155,7 +155,7 @@ export default function Home() {
           <div className="involve-grid">
             {programs.map((p) => (
               <article className="involve-card" key={p.id}>
-                <div className="involve-top"><span className="tag">{p.focus}</span></div>
+                <div className="involve-top"></div>
                 <h3>{p.title}</h3>
                 <p>{p.description}</p>
                 <a className="btn" href="/programs">See this program →</a>
