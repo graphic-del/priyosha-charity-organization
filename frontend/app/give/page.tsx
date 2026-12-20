@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { API_URL } from "../data";
+import { API_URL, PAYPAL_DONATE_URL, PAYPAL_RECEIVER_NAME } from "../data";
 
 const AMOUNTS = [10, 25, 50, 100, 250];
 
@@ -67,11 +67,11 @@ export default function GivePage() {
       <section className="band-maroon page-head">
         <div className="wrap">
           <p className="eyebrow">Give</p>
-          <h1>Give — make a pledge</h1>
+          <h1>{PAYPAL_DONATE_URL ? "Give" : "Give — make a pledge"}</h1>
           <p className="lede">
-            Choose an amount and how often you would like to give. Your pledge is
-            recorded by our donation service. No payment is taken on this site yet —
-            see the note below.
+{PAYPAL_DONATE_URL
+              ? "Choose an amount, then pay safely with PayPal."
+              : "Choose an amount and how often you would like to give. Your pledge is recorded by our donation service. No payment is taken on this site yet — see the note below."}
           </p>
         </div>
       </section>
@@ -79,6 +79,20 @@ export default function GivePage() {
       <section className="band-white">
         <div className="wrap reveal" style={{ maxWidth: 760 }}>
           <div className="calculator" style={{ marginTop: 0 }}>
+            {PAYPAL_DONATE_URL && (
+              <div className="paypal-box">
+                <a className="btn paypal-btn" href={PAYPAL_DONATE_URL} target="_blank" rel="noopener noreferrer">
+                  Pay with PayPal
+                </a>
+                <p className="source">
+                  PayPal will open in a new tab, where you choose the amount.
+                  For now, payments are received by {PAYPAL_RECEIVER_NAME} for
+                  Priyosha Charity Organization, so that is the name you will
+                  see on PayPal&apos;s payment screen.
+                </p>
+                <p className="source">Or record a pledge below first, so we know it is coming:</p>
+              </div>
+            )}
             <form onSubmit={submitPledge}>
               <div className="amounts" role="group" aria-label="Pledge amount">
                 {AMOUNTS.map((a) => (
@@ -110,10 +124,12 @@ export default function GivePage() {
                 <button className="btn" type="submit" disabled={pledgeBusy}>{pledgeBusy ? "Recording…" : "Record my pledge"}</button>
               </p>
               {pledgeStatus && <p className={`notice${pledgeStatus.ok ? "" : " error"}`}>{pledgeStatus.text}</p>}
-              <p className="source">
-                Note: this records a pledge of intent. Real payment processing
-                (for example Stripe) is not wired up yet — see the README.
-              </p>
+{!PAYPAL_DONATE_URL && (
+                <p className="source">
+                  Note: this records a pledge of intent. Real payment processing
+                  is not wired up yet.
+                </p>
+              )}
             </form>
           </div>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { API_URL, FALLBACK_PROGRAMS, FALLBACK_STATS, type Program, type Stat } from "./data";
+import { API_URL, FALLBACK_PROGRAMS, FALLBACK_STATS, PAYPAL_DONATE_URL, PAYPAL_RECEIVER_NAME, type Program, type Stat } from "./data";
 
 export default function Home() {
   const [stats, setStats] = useState<Stat[]>(FALLBACK_STATS);
@@ -97,7 +97,11 @@ export default function Home() {
                 <input type="radio" name="hero-frequency" checked={heroFreq === "monthly"} onChange={() => setHeroFreq("monthly")} /> Monthly
               </label>
             </div>
-            <p className="donate-note">This records a pledge — no payment is taken on this site yet.</p>
+            {PAYPAL_DONATE_URL ? (
+              <p className="donate-note">You will pay safely on PayPal. For now, payments are received by {PAYPAL_RECEIVER_NAME} for Priyosha Charity Organization.</p>
+            ) : (
+              <p className="donate-note">This records a pledge — no payment is taken on this site yet.</p>
+            )}
           </div>
         </div>
       </section>

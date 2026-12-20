@@ -3,6 +3,15 @@
 // https://api.priyoshacharity.com
 export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
+// PayPal donate/payment link. Paste the full https:// link PayPal gives
+// here (one line) and the "Pay with PayPal" button appears on the home
+// donate box note and the Give page. Empty = pledge-only, as before.
+export const PAYPAL_DONATE_URL = "https://www.paypal.com/donate/?hosted_button_id=NEYPC3N64JX4Q";
+// The name donors will see on PayPal's payment screen. For now payments
+// are received by the founder's business corporation, so the site says
+// so plainly instead of letting donors be surprised at checkout.
+export const PAYPAL_RECEIVER_NAME = "Xcellence Printing Inc";
+
 export type Stat = {
   id: string;
   title: string;

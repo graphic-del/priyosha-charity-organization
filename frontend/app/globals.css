@@ -421,3 +421,8 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
 }
 
+
+/* PayPal button (Give page) — PayPal blue so donors recognise it */
+.paypal-box { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid #e5d9dc; }
+.btn.paypal-btn { background: #0070ba; font-size: 1.1rem; padding: 14px 34px; display: inline-flex; align-items: center; }
+.btn.paypal-btn:hover { background: #005ea6; }
